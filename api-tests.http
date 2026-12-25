@@ -1,0 +1,45 @@
+### Create a product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 450000,
+  "description": "14 inch, 16GB RAM",
+  "quantity": 5
+}
+
+### Create another product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "price": 8500,
+  "quantity": 20
+}
+
+### Get all products
+GET http://localhost:3000/products
+
+### Get product by ID
+GET http://localhost:3000/products/1
+
+### Update product (only price changes)
+PUT http://localhost:3000/products/1
+Content-Type: application/json
+
+{
+  "price": 420000
+}
+
+### Delete product
+DELETE http://localhost:3000/products/2
+
+### Test: invalid product (should return 400)
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "price": 100
+}
